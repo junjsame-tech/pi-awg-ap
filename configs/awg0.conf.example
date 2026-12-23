@@ -1,0 +1,25 @@
+[Interface]
+Address = 10.8.1.6/32
+PrivateKey = <ВАШ_PRIVATE_KEY>
+Jc = 5
+Jmin = 10
+Jmax = 50
+S1 = 41
+S2 = 78
+S3 = 45
+S4 = 6
+H1 = 1129606376-1493267344
+H2 = 1775247530-1980510884
+H3 = 2086942355-2123373388
+H4 = 2145761063-2147069632
+
+Table = off
+PostUp = /usr/sbin/ip -4 rule del fwmark 0x1 lookup 100 2>/dev/null || true; /usr/sbin/ip -4 rule add fwmark 0x1 lookup 100; /usr/sbin/ip -4 route replace default dev awg0 table 100
+PreDown = /usr/sbin/ip -4 rule del fwmark 0x1 lookup 100 2>/dev/null || true; /usr/sbin/ip -4 route flush table 100 2>/dev/null || true
+
+[Peer]
+PublicKey = <PEER_PUBLIC_KEY>
+PresharedKey = <PRESHARED_KEY>
+AllowedIPs = 0.0.0.0/0, ::/0
+Endpoint = ipv4:443
+PersistentKeepalive = 25

@@ -1,0 +1,9 @@
+/var/log/dnsmasq.log {
+    weekly
+    rotate 2
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+}

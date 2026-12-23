@@ -1,0 +1,17 @@
+interface=wlan0
+driver=nl80211
+ctrl_interface=/run/hostapd
+ctrl_interface_group=0
+ssid=__SSID__
+country_code=__COUNTRY__
+hw_mode=g
+channel=__CHANNEL__
+ieee80211n=1
+wmm_enabled=1
+ht_capab=[SHORT-GI-20]
+wpa=2
+wpa_passphrase=__PASSPHRASE__
+wpa_key_mgmt=WPA-PSK
+rsn_pairwise=CCMP
+auth_algs=1
+ignore_broadcast_ssid=0
